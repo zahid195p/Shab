@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0B1020">
+<meta name="description" content="Shab — a week planner for people whose shifts change every week.">
+<title>Shab</title>
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header id="hero">
+  <div class="hrow">
+    <svg id="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" fill="none" stroke="#26304F" stroke-width="2.5"/>
+      <path id="logoarc" d="M4.74 9.5 A13 13 0 0 1 28.56 12.64" fill="none" stroke="#6E4A7E" stroke-width="3" stroke-linecap="round"/>
+      <line id="logohand" x1="16" y1="16" x2="22" y2="9" stroke="#C77D3E" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="16" cy="16" r="2.6" fill="#C77D3E"/>
+    </svg>
+    <div id="clock">--:--:--</div>
+    <div id="datel"></div>
+  </div>
+  <div id="nowblock">Loading…</div>
+  <div id="nowmeta"></div>
+  <div id="acts">
+    <button class="pri" id="bDone">I did this</button>
+    <button id="bOther">Did something else</button>
+    <button id="bBreak">Start break</button>
+  </div>
+</header>
+
+<nav id="bar">
+  <div class="seg" id="viewseg">
+    <button data-v="week" class="on">Week</button>
+    <button data-v="day">Day</button>
+    <button data-v="next">Up next</button>
+  </div>
+  <button id="bPrev" aria-label="Previous">←</button>
+  <button id="bToday">Today</button>
+  <button id="bNext" aria-label="Next">→</button>
+  <span class="zoom">
+    <button id="bZoomOut" aria-label="Zoom out">−</button>
+    <button id="bZoomIn" aria-label="Zoom in">+</button>
+  </span>
+  <button id="bRoster" class="accent">Set week</button>
+  <button id="bLog">Log day</button>
+  <button id="bComm">Commitments</button>
+  <button id="bHealth">Health</button>
+  <button id="bFood">Food</button>
+  <button id="bReview">Review</button>
+  <button id="bSet">Settings</button>
+  <span id="wklabel"></span>
+</nav>
+
+<main id="main">
+  <div id="headstrip"><div id="headinner"></div></div>
+  <div id="gutter"><div id="gutinner"></div></div>
+  <div id="scroll"><div id="canvas"></div></div>
+  <div id="nextview" hidden></div>
+</main>
+
+<div id="veil" hidden></div>
+<section id="sheet" role="dialog" aria-modal="true" hidden></section>
+
+<script src="app.js"></script>
+</body>
+</html>
