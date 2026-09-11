@@ -2,66 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Shab — a week planner for people whose shifts change every week.">
 <title>Shab</title>
-<link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+
+<!-- Home Screen on iOS: the status bar blends into the app, and the icon has
+     to be a PNG — Safari ignores an SVG apple-touch-icon and falls back to a
+     screenshot of the page. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shab">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header id="hero">
-  <div class="hrow">
-    <svg id="logo" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="13" fill="none" stroke="#26304F" stroke-width="2.5"/>
-      <path id="logoarc" d="M4.74 9.5 A13 13 0 0 1 28.56 12.64" fill="none" stroke="#6E4A7E" stroke-width="3" stroke-linecap="round"/>
-      <line id="logohand" x1="16" y1="16" x2="22" y2="9" stroke="#C77D3E" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="16" cy="16" r="2.6" fill="#C77D3E"/>
-    </svg>
-    <div id="clock">--:--:--</div>
-    <div id="datel"></div>
-  </div>
-  <div id="nowblock">Loading…</div>
-  <div id="nowmeta"></div>
-  <div id="acts">
-    <button class="pri" id="bDone">I did this</button>
-    <button id="bOther">Did something else</button>
-    <button id="bBreak">Start break</button>
-  </div>
-</header>
+<div id="app">
+  <main id="pages">
 
-<nav id="bar">
-  <div class="seg" id="viewseg">
-    <button data-v="week" class="on">Week</button>
-    <button data-v="day">Day</button>
-    <button data-v="next">Up next</button>
-  </div>
-  <button id="bPrev" aria-label="Previous">←</button>
-  <button id="bToday">Today</button>
-  <button id="bNext" aria-label="Next">→</button>
-  <span class="zoom">
-    <button id="bZoomOut" aria-label="Zoom out">−</button>
-    <button id="bZoomIn" aria-label="Zoom in">+</button>
-  </span>
-  <button id="bRoster" class="accent">Set week</button>
-  <button id="bLog">Log day</button>
-  <button id="bComm">Commitments</button>
-  <button id="bHealth">Health</button>
-  <button id="bFood">Food</button>
-  <button id="bReview">Review</button>
-  <button id="bSet">Settings</button>
-  <span id="wklabel"></span>
-</nav>
+    <section class="page" id="p-now" role="tabpanel" aria-label="Now"></section>
 
-<main id="main">
-  <div id="headstrip"><div id="headinner"></div></div>
-  <div id="gutter"><div id="gutinner"></div></div>
-  <div id="scroll"><div id="canvas"></div></div>
-  <div id="nextview" hidden></div>
-</main>
+    <section class="page" id="p-week" role="tabpanel" aria-label="Week" hidden>
+      <div class="phead">
+        <div><div class="ph-title">Week</div><div class="ph-sub" id="wklabel"></div></div>
+        <span class="zoom">
+          <button id="bZoomOut" aria-label="Zoom out">−</button>
+          <button id="bZoomIn" aria-label="Zoom in">+</button>
+        </span>
+      </div>
+      <div class="calbar">
+        <div class="seg" id="viewseg" role="group" aria-label="Calendar range">
+          <button data-v="day">Day</button>
+          <button data-v="d3">3 days</button>
+          <button data-v="week">Week</button>
+        </div>
+        <span class="navgrp">
+          <button id="bPrev" aria-label="Previous">‹</button>
+          <button id="bToday">Today</button>
+          <button id="bNext" aria-label="Next">›</button>
+        </span>
+      </div>
+      <div id="cal">
+        <div id="headstrip"><div id="headinner"></div></div>
+        <div id="gutter"><div id="gutinner"></div></div>
+        <div id="scroll"><div id="canvas"></div></div>
+        <div id="calcorner"></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-log" role="tabpanel" aria-label="Log" hidden></section>
+    <section class="page" id="p-review" role="tabpanel" aria-label="Review" hidden></section>
+    <section class="page" id="p-more" role="tabpanel" aria-label="More" hidden></section>
+
+  </main>
+
+  <nav id="tabs" role="tablist" aria-label="Sections"></nav>
+</div>
+
+<!-- Pushed detail pages: Settings and the guides live here, one level down
+     from a tab, instead of floating on top of the calendar. -->
+<section id="stack" hidden aria-live="polite">
+  <header id="stackhead">
+    <button id="stackback"><span class="chev">‹</span> Done</button>
+    <h2 id="stacktitle"></h2>
+  </header>
+  <div id="stackbody"></div>
+</section>
 
 <div id="veil" hidden></div>
 <section id="sheet" role="dialog" aria-modal="true" hidden></section>
