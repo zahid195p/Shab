@@ -22,6 +22,11 @@ self.addEventListener('install', e => {
   /* Pre-cache best-effort: one 404 should not fail the whole install. */
   e.waitUntil(caches.open(CACHE).then(c =>
     Promise.all(SHELL.map(u => c.add(u).catch(() => {})))));
+  /* Take over straight away. The worker being replaced is the old cache-first
+     one, which would otherwise keep serving its frozen copy of the app until
+     every tab was closed — the exact problem this release exists to fix. The
+     page reloads itself on controllerchange, so the swap is not seen mid-use. */
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
